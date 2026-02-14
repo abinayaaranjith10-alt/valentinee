@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For youuuu ❤️</title>
+
+<style>
+html{scroll-behavior:smooth;}
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:linear-gradient(to bottom,#ff758c,#ff7eb3,#fad0c4);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+section{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+h1{
+font-size:42px;
+text-shadow:0 0 15px rgba(255,255,255,0.8);
+}
+
+p{
+font-size:22px;
+max-width:700px;
+line-height:1.8;
+}
+
+img{
+width:300px;
+border-radius:20px;
+box-shadow:0 0 30px white;
+margin-top:20px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+#yes{
+background:white;
+color:#ff4b5c;
+font-weight:bold;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ff4b5c;
+color:white;
+position:absolute;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<!-- INTRO -->
+<section>
+<h1>Happy Valentine's Day Gokul 🤎</h1>
+<p id="typing"></p>
+</section>
+
+<!-- STORY -->
+<section>
+<h1>Our Story 💫</h1>
+<p>
+From the first conversation…  
+to became a friends…🫂
+to the endless chats…💕
+to the silly fights…😒
+to the deep talks…🌚 
+
+You slowly became my comfort zone💋.
+</p>
+</section>
+
+<!-- MEMORY -->
+<section>
+<h1>My Favourite Person 🥹</h1>
+<img src="photo.jpg">
+<p>
+When I look at you,  
+I don’t just see a boyfriend.  
+I see my comfort.  
+My happiness.  
+My forever.
+</p>
+</section>
+
+<!-- CONFESSION -->
+<section>
+<h1>Truth 💌</h1>
+<p>
+Even when I fight with you…  
+Even when I act strong…  
+The truth is…  
+
+I love you more than my ego.  
+More than my anger,  
+More than anything.
+</p>
+</section>
+
+<!-- PROPOSAL -->
+<section>
+<h1>So Tell Me… 💍</h1>
+<p>Will you stay with me forever?</p>
+
+<button id="yes" onclick="love()">Yes ❤️</button>
+<button id="no" onmouseover="move()">No 😏</button>
+</section>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// Typing Effect
+const text = "This is not just a website... It is my heart written in code. Scroll slowly, baby. ❤️";
+let i = 0;
+function typeWriter(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,50);
+}
+}
+typeWriter();
+
+// Yes Click
+function love(){
+alert("You are mine forever Gokul 😌❤️.... LOVE YOU DA MAMA💋 ");
+}
+
+// No Button Escape
+function move(){
+var btn=document.getElementById("no");
+btn.style.top=Math.random()*window.innerHeight+"px";
+btn.style.left=Math.random()*window.innerWidth+"px";
+}
+
+// Floating Hearts
+const heartsContainer=document.querySelector(".hearts");
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"%";
+heart.innerHTML="❤";
+heartsContainer.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
